@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SDG Location Manager Free
 // @namespace    sdg.location.local
-// @version      1.2.0
+// @version      1.3.0
 // @description  Saved manual locations for an approved workplace workflow.
 // @match        https://*/*
 // @updateURL    https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.meta.js
