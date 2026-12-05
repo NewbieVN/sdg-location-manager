@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+- Replace short-link resolver dependency with explicit SDG Maps shortcut launch and paste-result controls.
+- Preserve existing storage key, location schema and location handling.
+- No background clipboard reading; manual paste fallback.
+- Syntax checked, device integration pending.
+
 ## 1.4.0
 - Automatically parse a Google Maps link after pasting; save is disabled until coordinates are available.
 - Added SDG Maps Link Resolver v1.0.0, a separately installable companion using GM.xmlHttpRequest in content context for short URLs.
