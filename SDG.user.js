@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SDG Location Manager Free
 // @namespace    sdg.location.local
-// @version      1.3.0
+// @version      1.4.0
 // @description  Saved manual locations for an approved workplace workflow.
 // @match        https://*/*
 // @updateURL    https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.meta.js
@@ -80,40 +80,58 @@
     const root=host.attachShadow({mode:'closed'});
     root.innerHTML=`<style>
     :host{all:initial}*{box-sizing:border-box}button,input,a{font:inherit}button{cursor:pointer}button:disabled{opacity:.5}#launch{pointer-events:auto;position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);border:1px solid #fff9;border-radius:24px;background:#334155;color:#fff;box-shadow:0 4px 18px #0003;padding:11px 15px;font:600 13px -apple-system,BlinkMacSystemFont,sans-serif}#launch.on{background:#14734c}#veil{pointer-events:auto;position:fixed;inset:0;background:#0006;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));font:15px -apple-system,BlinkMacSystemFont,sans-serif;color:#152238}#veil[hidden], [hidden]{display:none!important}#panel{width:min(100%,440px);max-height:85dvh;overflow:auto;background:#fff;border-radius:20px;padding:16px;box-shadow:0 12px 48px #0004}h2{font-size:19px;margin:0}h3{font-size:15px;margin:12px 0 7px}.line{display:flex;gap:8px;align-items:center;justify-content:space-between}.sub{font-size:12px;color:#53647c;line-height:1.45}.status{background:#edf4f8;padding:10px;border-radius:10px;margin:12px 0}.button{border:0;border-radius:10px;background:#2458bf;color:#fff;padding:11px;font-weight:600}.muted{background:#edf1f6;color:#1e304c}.danger{color:#b42318}.wide{width:100%}.mini{font-size:12px;padding:8px}.item{border-bottom:1px solid #e5eaf1;padding:7px 0}.pick{flex:1;text-align:left;border:0;border-radius:8px;padding:9px;background:#f3f6fa;color:#16243b;min-width:0;overflow-wrap:anywhere}.pick.chosen{background:#e5f5ea;border:1px solid #79bd94}.pick small{display:block;color:#53647c;margin-top:3px;font-size:12px}input{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px;background:#fff;color:#152238;font-size:16px}label{display:block;margin:9px 0 5px;font-size:13px;color:#334155}#editor{background:#f7f9fc;border:1px solid #dce5ed;border-radius:12px;padding:12px;margin-top:12px}#results button{display:block;width:100%;text-align:left;margin:5px 0}.coords>div{flex:1;min-width:0}a{color:#2458bf}#notice{font-size:12px;color:#42536d;white-space:pre-wrap;margin:10px 0 0}#toggle{width:22px;height:22px;accent-color:#14734c}.spacer{height:8px}
-    </style><button id="launch" type="button">SDG Manual · OFF</button><div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-label="SDG Location Manager"><div class="line"><div><h2>SDG Location Manager</h2><div class="sub">Free Edition · 1.3.0</div></div><button id="close" class="button muted" type="button">Đóng</button></div><div class="status"><div class="line"><strong id="status">Chưa chọn địa điểm</strong><input id="toggle" type="checkbox" aria-label="Bật vị trí đã lưu"></div><div class="sub" id="detail"></div></div><div class="line"><strong>Địa điểm đã lưu</strong><span id="count" class="sub"></span></div><div class="spacer"></div><input id="filter" type="search" placeholder="Tìm địa điểm"><div id="list"></div><div class="spacer"></div><button id="add" class="button wide" type="button">+ Thêm địa điểm</button><form id="editor" hidden><h3 id="editorTitle"></h3><label for="name">Tên gợi nhớ</label><input id="name" required maxlength="80" placeholder="Văn phòng 01"><label for="address">Link Google Maps</label><input id="address" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="4000" placeholder="https://maps.app.goo.gl/..." required><div class="spacer"></div><div class="sub">Google Maps → Chia sẻ → Sao chép đường liên kết.</div><div class="spacer"></div><button id="search" class="button muted wide" type="button">Đọc vị trí từ link</button><div id="results" class="sub" role="status"></div><p class="sub"><a id="map" target="_blank" rel="noopener noreferrer" hidden>Xem trên Google Maps</a></p><div class="line"><button id="cancel" class="button muted" type="button">Hủy</button><button class="button" type="submit">Lưu địa điểm</button></div></form><div class="spacer"></div><button id="done" class="button wide" type="button">Xong · Quay lại website</button><p id="notice" role="status"></p><p class="sub">Chỉ sử dụng vị trí đã lưu khi bạn thực sự có mặt tại địa điểm và được công ty chấp thuận. Không tự chấm công. Trạng thái quyền định vị thật không bị thay đổi.</p></section></div>`;
+    </style><button id="launch" type="button">SDG Manual · OFF</button><div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-label="SDG Location Manager"><div class="line"><div><h2>SDG Location Manager</h2><div class="sub">Free Edition · 1.4.0</div></div><button id="close" class="button muted" type="button">Đóng</button></div><div class="status"><div class="line"><strong id="status">Chưa chọn địa điểm</strong><input id="toggle" type="checkbox" aria-label="Bật vị trí đã lưu"></div><div class="sub" id="detail"></div></div><div class="line"><strong>Địa điểm đã lưu</strong><span id="count" class="sub"></span></div><div class="spacer"></div><input id="filter" type="search" placeholder="Tìm địa điểm"><div id="list"></div><div class="spacer"></div><button id="add" class="button wide" type="button">+ Thêm địa điểm</button><form id="editor" hidden><h3 id="editorTitle"></h3><label for="name">Tên gợi nhớ</label><input id="name" required maxlength="80" placeholder="Văn phòng 01"><label for="address">Link Google Maps</label><input id="address" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="4000" placeholder="https://maps.app.goo.gl/..." required><div class="spacer"></div><div class="sub">Google Maps → Chia sẻ → Sao chép đường liên kết.</div><div class="spacer"></div><button id="search" class="button muted wide" type="button" hidden>Thử lại</button><div id="results" class="sub" role="status"></div><p class="sub"><a id="map" target="_blank" rel="noopener noreferrer" hidden>Xem trên Google Maps</a></p><div class="line"><button id="cancel" class="button muted" type="button">Hủy</button><button id="save" class="button" type="submit" disabled>Lưu địa điểm</button></div></form><div class="spacer"></div><button id="done" class="button wide" type="button">Xong · Quay lại website</button><p id="notice" role="status"></p><p class="sub">Chỉ sử dụng vị trí đã lưu khi bạn thực sự có mặt tại địa điểm và được công ty chấp thuận. Không tự chấm công. Trạng thái quyền định vị thật không bị thay đổi.</p></section></div>`;
     (document.body||document.documentElement).append(host);
-    const $=id=>root.getElementById(id);let editing=null,busy=false,resolved=null,requestId=0;
+    const $=id=>root.getElementById(id);let editing=null,busy=false,resolved=null,requestId=0,debounce=null,queued=false;
     const note=t=>$('notice').textContent=t;
     function render(){const p=selected();$('launch').textContent='SDG GPS · '+(active()?'ON':'OFF');$('launch').classList.toggle('on',active());$('toggle').checked=active();$('toggle').disabled=!p;$('status').textContent=p?((active()?'ON · ':'OFF · ')+p.name):'Chưa chọn địa điểm';$('detail').textContent=p?`${(p.mapsUrl?'Google Maps':p.address)} · ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}${installed?'':' · API không khả dụng'}`:'Thêm một địa điểm để bắt đầu.';$('count').textContent=state.places.length+'/50';$('add').disabled=state.places.length>=50;const q=$('filter').value.trim().toLocaleLowerCase();$('list').replaceChildren();for(const x of state.places.filter(x=>(x.name+' '+x.address).toLocaleLowerCase().includes(q))){const row=document.createElement('div');row.className='line item';const pick=document.createElement('button');pick.type='button';pick.className='pick'+(x.id===state.selected?' chosen':'');const title=document.createElement('strong');title.textContent=(x.id===state.selected?'✓ ':'')+x.name;const address=document.createElement('small');address.textContent=x.mapsUrl?'Google Maps · '+x.lat.toFixed(6)+', '+x.lon.toFixed(6):x.address;pick.append(title,address);pick.onclick=()=>{state.selected=x.id;state.enabled=true;persist();note(storageError?'Không lưu được trên trình duyệt.':'Đã chọn và bật.');};const edit=document.createElement('button');edit.type='button';edit.className='button muted mini';edit.textContent='Sửa';edit.onclick=()=>editPlace(x);const del=document.createElement('button');del.type='button';del.className='button muted mini danger';del.textContent='Xóa';del.onclick=()=>{if(!confirm('Xóa '+x.name+'?'))return;state.places=state.places.filter(y=>y.id!==x.id);if(state.selected===x.id){state.selected=null;state.enabled=false;}persist();};row.append(pick,edit,del);$('list').append(row);}if(storageError)note('Safari không cho lưu dữ liệu; cấu hình có thể mất khi tải lại.');}
     rerender=render;
-    function map(){const p=resolved;$('map').hidden=!p;if(p)$('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.lat+','+p.lon);}
-    function resetLink(){requestId++;resolved=null;$('results').replaceChildren();map();}
+    function map(){const p=resolved;$('save').disabled=!p||!$('name').value.trim();$('map').hidden=!p;if(p)$('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.lat+','+p.lon);}
+    function resetLink(){requestId++;clearTimeout(debounce);queued=false;resolved=null;$('results').replaceChildren();$('search').hidden=true;map();}
     function editPlace(p){editing=p?.id||null;resetLink();$('editor').hidden=false;$('editorTitle').textContent=p?'Sửa địa điểm':'Thêm địa điểm';$('name').value=p?.name||'';$('address').value=p?.mapsUrl||'';if(p&&!p.mapsUrl){$('address').required=false;resolved={lat:p.lat,lon:p.lon,url:''};$('results').textContent='Địa điểm cũ: giữ nguyên tọa độ nếu chỉ đổi tên.';}else $('address').required=true;if(p?.mapsUrl){resolved={lat:p.lat,lon:p.lon,url:p.mapsUrl};$('results').textContent='Đã lưu: '+p.lat.toFixed(6)+', '+p.lon.toFixed(6);}map();$('editor').scrollIntoView({block:'nearest'});}
-    const close=()=>{$('veil').hidden=true;};$('launch').onclick=()=>{$('veil').hidden=false;render();};$('close').onclick=close;$('done').onclick=close;$('veil').onclick=e=>{if(e.target===$('veil'))close();};$('filter').oninput=render;$('add').onclick=()=>editPlace();$('cancel').onclick=()=>{$('editor').hidden=true;editing=null;resetLink();};$('address').oninput=()=>{resetLink();$('address').required=true;};
+    const close=()=>{$('veil').hidden=true;};$('launch').onclick=()=>{$('veil').hidden=false;render();};$('close').onclick=close;$('done').onclick=close;$('veil').onclick=e=>{if(e.target===$('veil'))close();};$('filter').oninput=render;$('add').onclick=()=>editPlace();$('cancel').onclick=()=>{$('editor').hidden=true;editing=null;resetLink();};$('name').oninput=map;$('address').oninput=()=>{resetLink();$('address').required=true;if($('address').value.trim())debounce=setTimeout(resolveLink,450);};
     $('toggle').onchange=()=>{state.enabled=$('toggle').checked&&!!selected();persist();note(state.enabled?'Đã bật.':'Đã tắt.');};
-    $('editor').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if(!name)return note('Nhập tên gợi nhớ.');if(!editing&&state.places.length>=50)return note('Đã đủ 50 địa điểm.');if(!resolved){resolveLink();return;}const {lat,lon,url}=resolved;if(!valid(lat,lon))return note('Không có tọa độ hợp lệ.');const old=state.places.find(x=>x.id===editing);const p={id:editing||(crypto.randomUUID?.()||String(Date.now())+'-'+Math.random()),name,address:url||old?.address||name,lat,lon,...(url?{mapsUrl:url}:{})};state.places=editing?state.places.map(x=>x.id===editing?p:x):[...state.places,p];state.selected=p.id;state.enabled=true;persist();$('editor').hidden=true;editing=null;resetLink();note(storageError?'Không lưu được lâu dài.':'Đã lưu và chọn địa điểm.');};
+    $('editor').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if(!name)return note('Nhập tên gợi nhớ.');if(!editing&&state.places.length>=50)return note('Đã đủ 50 địa điểm.');if(!resolved)return;const {lat,lon,url}=resolved;if(!valid(lat,lon))return note('Không có tọa độ hợp lệ.');const old=state.places.find(x=>x.id===editing);const p={id:editing||(crypto.randomUUID?.()||String(Date.now())+'-'+Math.random()),name,address:url||old?.address||name,lat,lon,...(url?{mapsUrl:url}:{})};state.places=editing?state.places.map(x=>x.id===editing?p:x):[...state.places,p];state.selected=p.id;state.enabled=true;persist();$('editor').hidden=true;editing=null;resetLink();note(storageError?'Không lưu được lâu dài.':'Đã lưu và chọn địa điểm.');};
+    function expandWithHelper(url){
+      return new Promise((resolve,reject)=>{
+        const token=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2);
+        const eventName='sdg:maps:result:v1';
+        const finish=(error,value)=>{clearTimeout(timer);document.removeEventListener(eventName,onResult);error?reject(Error(error)):resolve(value);};
+        const onResult=e=>{try{const d=JSON.parse(e.detail);if(d.id!==token)return;finish(d.error||(!d.url?'Không nhận được link đầy đủ.':null),d.url);}catch{}};
+        const timer=setTimeout(()=>finish('Không nhận được phản hồi từ SDG Maps Link Resolver. Kiểm tra script phụ đã được cài và bật.'),12000);
+        document.addEventListener(eventName,onResult);
+        document.dispatchEvent(new CustomEvent('sdg:maps:resolve:v1',{detail:JSON.stringify({id:token,url})}));
+      });
+    }
+    function showLinkError(message,short,original){
+      $('results').textContent=message;
+      $('search').hidden=false;
+      if(short){
+        const a=document.createElement('a');a.href='https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.maps.user.js';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Cài hoặc kiểm tra SDG Maps Link Resolver';a.style.display='block';a.style.marginTop='8px';$('results').append(a);
+      }
+      if(original){const a=document.createElement('a');a.href=original;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Mở link Google Maps để kiểm tra';a.style.display='block';a.style.marginTop='8px';$('results').append(a);}
+    }
     async function resolveLink(){
-      if(busy)return;
+      clearTimeout(debounce);
+      if(busy){queued=true;return;}
+      if($('editor').hidden||!$('address').value.trim())return;
       const raw=$('address').value.trim(),id=++requestId;
-      $('results').replaceChildren();resolved=null;map();
+      $('results').replaceChildren();resolved=null;$('search').hidden=true;map();
       let parsed;
-      try{parsed=mapsURL(raw);}catch(e){$('results').textContent=e.message;return;}
-      busy=true;$('search').disabled=true;
+      try{parsed=mapsURL(raw);}catch(e){showLinkError(e.message,false);return;}
+      busy=true;
       try{
         let p=parseMaps(parsed.u.href);
         if(!p&&parsed.short){
-          $('results').textContent='Đang mở rộng link Google Maps…';
-          const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);
-          try{const r=await fetch(parsed.u.href,{method:'GET',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});if(r.ok&&r.url)p=parseMaps(r.url);}catch{}finally{clearTimeout(timer);}
+          $('results').textContent='Đang đọc đường dẫn Google Maps…';
+          const full=await expandWithHelper(parsed.u.href);
+          p=parseMaps(full);
         }
         if(id!==requestId)return;
-        if(!p){
-          $('results').textContent='Link chưa chứa tọa độ ghim hoặc Safari không cho mở rộng link. Mở link trong Safari, sao chép link đầy đủ của địa điểm rồi dán lại.';
-          const a=document.createElement('a');a.href=parsed.u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Mở Google Maps';a.style.display='block';a.style.marginTop='8px';$('results').append(a);return;
-        }
-        resolved={...p,url:parsed.u.href};$('results').textContent='Tọa độ ghim: '+p.lat.toFixed(6)+', '+p.lon.toFixed(6)+'. Kiểm tra đúng địa điểm trước khi lưu.';map();
-      }catch(e){if(id===requestId)$('results').textContent=e.message||'Không đọc được link.';}
-      finally{busy=false;$('search').disabled=false;}
+        if(!p){showLinkError('Đường dẫn chưa chứa tọa độ ghim rõ ràng. Hãy kiểm tra địa điểm trên Google Maps và chia sẻ lại.',parsed.short,parsed.u.href);return;}
+        resolved={...p,url:parsed.u.href};$('results').textContent='Đã đọc tọa độ: '+p.lat.toFixed(6)+', '+p.lon.toFixed(6)+'. Kiểm tra vị trí trước khi lưu.';map();
+      }catch(e){if(id===requestId)showLinkError(e.message||'Không đọc được link.',parsed.short,parsed.u.href);}
+      finally{busy=false;if(queued){queued=false;debounce=setTimeout(resolveLink,900);}}
     }
     $('search').onclick=resolveLink;
     render();
