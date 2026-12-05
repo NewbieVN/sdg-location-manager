@@ -1,20 +1,19 @@
 # SDG Location Manager Free
 
-Version 1.4.0 — Safari / Userscripts for iPhone.
+Version 1.5.0 — Safari / Userscripts for iPhone.
 
-For approved manual-location workflows and authorized testing only. Select a saved location only when physically present. The scripts do not change actual iOS permissions or submit attendance. Sites may reject manual coordinates.
+For approved manual-location workflows and authorized testing only. Select a saved location only when physically present. The script does not change actual iOS permissions or submit attendance. Sites may reject manual coordinates.
 
 ## One-time installation
-1. Enable Userscripts in Safari.
-2. Install or update [SDG Location Manager](https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.user.js).
-3. Install the [SDG Maps Link Resolver](https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.maps.user.js) once, by opening the link in Safari and using the Userscripts installation popup.
-4. Allow Userscripts only on the approved site; if not activated yet, add the fragment `#sdg-location-setup` to the site URL and confirm. Reload the approved site.
+Install Userscripts in Safari, then install or update [SDG Location Manager](https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.user.js). Allow Userscripts only on the approved site. Existing activation and saved locations are retained. The old SDG Maps Link Resolver companion is no longer required and can be disabled.
 
-## Add a place
-Copy the share URL for a selected place from Google Maps, enter its name and paste the link. The main script reads explicitly specified coordinates automatically; short links are resolved through the companion content script's GM.xmlHttpRequest. Verify the displayed pin before saving. The save button is disabled until coordinates are available. If the helper is missing or the request fails, a retry control appears. A link without an explicit pin is not treated as a location.
+## Map link conversion on iPhone
+Create or retain a shortcut named exactly SDG Maps with these actions: Get Clipboard; Expand URL; Get Latitude from Expanded URL; Get Longitude from Expanded URL; Text containing a Google Maps URL with both coordinate variables; Copy Text to Clipboard. This conversion workflow was manually tested on the user's device. The new interface launches the existing shortcut through Apple's URL scheme on explicit user interaction.
 
-## Privacy and permissions
-The companion accepts only Google Maps short-link formats on an explicitly activated origin, strips the query parameters, limits request rate, and returns only a validated Google Maps URL or an error. It does not receive location names, saved entries, credentials or attendance records. The request is sent to Google, not a third-party resolver. The main script retains the existing localStorage schema and previously saved places. The companion requires GM.xmlHttpRequest in content context; the main script remains in page context. Both use a stable update URL. Safari's permissions and the Userscripts update process still apply.
+Copy a Google Maps link, paste it into the editor and name the location. Explicit-coordinate links are parsed locally. For other links use the shortcut button, return to Safari and tap Paste result, allowing the iOS clipboard prompt if necessary. If clipboard reading is unavailable, paste the converted URL manually. Inspect the pin on Maps before saving. Clipboard is read only after a user taps Paste result; no background clipboard polling or automatic submission. No third-party resolver or API fees.
+
+## Updates
+Use Userscripts' update control; if it does not detect a new version, open the pinned release script in Safari and install over the existing file. The storage key and schema are unchanged. Saved locations are stored in the approved origin's localStorage, accessible to scripts on that origin. No personal locations or workplace domains are included in this repository.
 
 ## Status
-Syntax validated and release metadata checked. Actual Google redirect handling and isolated-world communication on iPhone require real-device testing. No claim of successful attendance or full system-level GPS changes.
+JavaScript syntax checked. Shortcut conversion confirmed separately on iPhone; the new launch and clipboard buttons have not yet been tested on the device. The site's actual recorded coordinates require administrator verification; the script makes no guarantee of acceptance.
