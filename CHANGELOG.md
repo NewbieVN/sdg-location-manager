@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0
+- Add accent-insensitive search, favorites and recent selection ordering.
+- Add read-only permission display, explicit paste-link control and selected-place Maps link.
+- Add duplicate-coordinate warning and validated merge-only JSON backup/restore.
+- Add update link; retain existing script identity, location storage schema and original location engine without changes.
+- JavaScript syntax and 17 automated data/UI-reference checks passed; physical iPhone acceptance testing pending.
+
 ## 1.5.0
 - Replace short-link resolver dependency with explicit SDG Maps shortcut launch and paste-result controls.
 - Preserve existing storage key, location schema and location handling.
