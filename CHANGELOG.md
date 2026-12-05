@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+- Automatically parse a Google Maps link after pasting; save is disabled until coordinates are available.
+- Added SDG Maps Link Resolver v1.0.0, a separately installable companion using GM.xmlHttpRequest in content context for short URLs.
+- Retry and install guidance on error; retain existing saved locations and storage keys.
+- Both scripts have stable GitHub update URLs. Syntax checked; real-device redirect and event bridge validation pending.
+
 ## 1.3.0
 - Google Maps links are the sole input for new locations; removed address geocoding and coordinate entry fields.
 - Extract explicit coordinates; reject ambiguous viewport centers and non-Maps links.
