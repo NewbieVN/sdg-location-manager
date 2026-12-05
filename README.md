@@ -1,20 +1,20 @@
 # SDG Location Manager Free
 
-Version 1.3.0 — Safari / Userscripts for iPhone.
+Version 1.4.0 — Safari / Userscripts for iPhone.
 
-For approved manual-location workflows and authorized testing only. Select a saved location only when physically present. The script does not change actual iOS permissions or submit attendance. Sites may reject manual coordinates.
+For approved manual-location workflows and authorized testing only. Select a saved location only when physically present. The scripts do not change actual iOS permissions or submit attendance. Sites may reject manual coordinates.
 
-## Install
-1. Install Userscripts from the App Store and enable it in Safari.
-2. Open [SDG.user.js](https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.user.js) in Safari.
-3. Open the Userscripts extension popup and accept the install prompt.
-4. Allow Userscripts on your approved website only (not all websites). On that site open its URL with the fragment `#sdg-location-setup` and confirm once. Reload the site if necessary.
-5. Open the floating SDG Manual button, add a location, verify the coordinates, and select it.
+## One-time installation
+1. Enable Userscripts in Safari.
+2. Install or update [SDG Location Manager](https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.user.js).
+3. Install the [SDG Maps Link Resolver](https://raw.githubusercontent.com/NewbieVN/sdg-location-manager/main/SDG.maps.user.js) once, by opening the link in Safari and using the Userscripts installation popup.
+4. Allow Userscripts only on the approved site; if not activated yet, add the fragment `#sdg-location-setup` to the site URL and confirm. Reload the approved site.
 
-The script declares a general HTTPS match so the private target domain need not be published; it exits on origins that have not been explicitly enabled. Location records and selected state are stored in the site's localStorage, which is accessible to scripts on that same origin. New locations use Google Maps sharing URLs only. Explicit pin coordinates are extracted locally. For short URLs, the script attempts to resolve the redirect directly with Google, which may be blocked by Safari or the site. If that happens, open the link in Safari and paste the full URL containing the pin coordinates. No viewport-center guesses, no third-party resolver, no API key. Existing saved entries remain compatible.
+## Add a place
+Copy the share URL for a selected place from Google Maps, enter its name and paste the link. The main script reads explicitly specified coordinates automatically; short links are resolved through the companion content script's GM.xmlHttpRequest. Verify the displayed pin before saving. The save button is disabled until coordinates are available. If the helper is missing or the request fails, a retry control appears. A link without an explicit pin is not treated as a location.
 
-## Updates
-The stable installation URL remains unchanged. Releases update both `SDG.user.js` and `SDG.meta.js`. Use the Userscripts update control when needed. Automatic update timing is not guaranteed. Never execute remotely downloaded code via eval. Preserve the storage key and schema compatibility across releases.
+## Privacy and permissions
+The companion accepts only Google Maps short-link formats on an explicitly activated origin, strips the query parameters, limits request rate, and returns only a validated Google Maps URL or an error. It does not receive location names, saved entries, credentials or attendance records. The request is sent to Google, not a third-party resolver. The main script retains the existing localStorage schema and previously saved places. The companion requires GM.xmlHttpRequest in content context; the main script remains in page context. Both use a stable update URL. Safari's permissions and the Userscripts update process still apply.
 
 ## Status
-Source syntax checked; real-device Safari behavior, geocoding and acceptance by any specific workplace website are not yet verified.
+Syntax validated and release metadata checked. Actual Google redirect handling and isolated-world communication on iPhone require real-device testing. No claim of successful attendance or full system-level GPS changes.
