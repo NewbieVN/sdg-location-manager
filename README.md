@@ -1,6 +1,6 @@
 # SDG Location Manager Free
 
-Version 2.0.0 — Safari / Userscripts for iPhone.
+Version 2.1.0 — Safari / Userscripts for iPhone.
 
 For approved manual-location workflows and authorized testing only. Select a saved location only when physically present. The script does not change actual iOS permissions or submit attendance. Sites may reject manual coordinates.
 
@@ -24,3 +24,9 @@ Use Userscripts' update control; if it does not detect a new version, open the p
 
 ## Status
 JavaScript syntax and 17 automated checks passed in the development runtime (Vietnamese search, sorting, backup validation and merge, and UI ID consistency). Browser UI, permission display, clipboard, backup persistence and updating on the physical iPhone remain unverified. Shortcut conversion was previously confirmed separately on iPhone. The site's recorded data requires administrator verification; the script makes no guarantee of acceptance.
+
+## New in 2.1.0
+- Compact launcher defaults to the left edge near mid-screen. Drag to an unobstructed position; position is retained locally. No page controls are modified. Verify placement on each screen.
+- Import a UTF-8 CSV/TSV file from the Files picker, with three columns Name, Latitude, Longitude (Vietnamese headers also accepted). A blank template can be downloaded from the panel. Use decimal points in comma-separated files; semicolon/tab separators also support decimal commas. Preview each entry and check its map pin before confirmation. Duplicate coordinates are skipped. Invalid rows or a total above 50 reject the import. Existing locations and selection are preserved; import does not activate or select a location. Files are processed locally by the browser.
+- Existing HTTPS per-origin opt-in is unchanged, including previously authorized origins. No private workplace domain is hard-coded into the public repository.
+- JavaScript syntax and 19 automated parser/merge/UI-reference checks passed. Core location code is unchanged from 2.0.0. Physical iPhone drag, file picker, template download, storage and site integration are unverified.
