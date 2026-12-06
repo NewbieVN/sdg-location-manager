@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+- Compact draggable launcher with persisted position.
+- Local CSV/TSV import, UTF-8 template, preview with map links, duplicate detection and validated merge without changing selected location or activation state.
+- Original location core, storage key and per-origin activation unchanged.
+- Syntax and 19 automated checks passed; physical Safari testing pending.
+
 ## 2.0.0
 - Add accent-insensitive search, favorites and recent selection ordering.
 - Add read-only permission display, explicit paste-link control and selected-place Maps link.
